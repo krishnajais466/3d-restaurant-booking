@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d1812">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Aashi ka Dhaba - a demo 3D restaurant booking experience for portfolio. Walk through, pick a table, and book it.">
 <link rel="icon" href="data:,">
@@ -19,12 +23,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-tap-highlight-color:transparent}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:600;line-height:1.2;margin:0;letter-spacing:.01em}
 a{color:var(--olive)}
 button,input,select{font:inherit;min-height:44px}
 button{cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px calc(48px + env(safe-area-inset-bottom))}
 .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0 10px}
 .brand h1{font-size:28px;color:var(--deepgreen)}
 .brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
@@ -112,27 +117,50 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
 #error-overlay{position:absolute;inset:auto 10px 10px 10px;z-index:9;background:#7a1f10;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
 .kbd{background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-family:ui-monospace,monospace;font-size:12px}
 
-/* ===== LIQUID GLASS THEME (whole site, warm dhaba colours underneath) ===== */
-body{background:linear-gradient(160deg,#f8ecd2 0%,#f4e3c3 40%,#efd8ac 75%,#eacfa1 100%) fixed}
-@media (prefers-color-scheme: dark){body{background:linear-gradient(160deg,#2a2114 0%,#201a13 50%,#171310 100%) fixed}}
-.card,.controls-bar,.chip,.sheet-box,.site-header,.music-bar,.table-btn,.zone-count,.floorplan,.demo-note,.enter-box,.menu-item,.food-item{
-  background:rgba(255,250,240,.62);
-  backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 8px 28px rgba(92,61,46,.12), inset 0 1px 0 rgba(255,255,255,.65);
+/* ===== LIQUID GLASS THEME — iPhone style (whole site) =====
+   Glossy translucent frosted glass like iOS Liquid Glass: strong blur +
+   saturation, a bright specular edge, soft shadow, and a colourful warm
+   wallpaper underneath so the glass is clearly visible. Light + dark. */
+body{background:
+  radial-gradient(720px 430px at 10% -6%, rgba(232,150,12,.38), transparent 62%),
+  radial-gradient(660px 470px at 97% 6%, rgba(30,77,58,.32), transparent 60%),
+  radial-gradient(580px 520px at 50% 110%, rgba(182,92,56,.28), transparent 62%),
+  linear-gradient(160deg,#f8ecd2 0%,#f4e3c3 40%,#efd8ac 75%,#eacfa1 100%) fixed}
+@media (prefers-color-scheme: dark){body{background:
+  radial-gradient(720px 430px at 10% -6%, rgba(232,150,12,.24), transparent 62%),
+  radial-gradient(660px 470px at 97% 6%, rgba(30,77,58,.36), transparent 60%),
+  radial-gradient(580px 520px at 50% 110%, rgba(182,92,56,.22), transparent 62%),
+  linear-gradient(160deg,#2a2114 0%,#201a13 50%,#171310 100%) fixed}}
+.card,.controls-bar,.sheet-box,.site-header,.music-bar,.table-btn,.zone-count,.floorplan,.demo-note,.enter-box,.menu-item,.food-item{
+  background:linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.14) 42%, rgba(255,255,255,.30) 100%);
+  background-color:rgba(255,250,240,.34);
+  backdrop-filter:blur(22px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(1.06);
+  border:1px solid rgba(255,255,255,.68);
+  border-radius:20px;
+  box-shadow:0 12px 32px rgba(92,61,46,.16), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.28);
 }
 @media (prefers-color-scheme: dark){
-  .card,.controls-bar,.chip,.sheet-box,.site-header,.music-bar,.table-btn,.zone-count,.floorplan,.demo-note,.enter-box,.menu-item,.food-item{
-    background:rgba(46,38,27,.60);border-color:rgba(255,255,255,.16);
-    box-shadow:0 8px 28px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14);
+  .card,.controls-bar,.sheet-box,.site-header,.music-bar,.table-btn,.zone-count,.floorplan,.demo-note,.enter-box,.menu-item,.food-item{
+    background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 42%, rgba(255,255,255,.13) 100%);
+    background-color:rgba(46,38,27,.40);border-color:rgba(255,255,255,.30);
+    box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.08);
   }
 }
-.btn{background:rgba(255,252,244,.72);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 14px rgba(92,61,46,.10), inset 0 1px 0 rgba(255,255,255,.7)}
-@media (prefers-color-scheme: dark){.btn{background:rgba(58,47,34,.72);border-color:rgba(255,255,255,.18);box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14)}}
-.btn.active,.btn.primary{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* HUD chips stay dark glass so the white text stays readable */
+.chip{background:linear-gradient(135deg, rgba(30,22,14,.78), rgba(30,22,14,.58));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.38);box-shadow:0 8px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn{background:linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.26));background-color:rgba(255,252,244,.40);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.68);border-radius:14px;box-shadow:0 6px 18px rgba(92,61,46,.14), inset 0 1px 0 rgba(255,255,255,.85)}
+@media (prefers-color-scheme: dark){.btn{background:linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.09));background-color:rgba(58,47,34,.44);border-color:rgba(255,255,255,.30);box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.28)}}
+.btn.active,.btn.primary{background:linear-gradient(135deg, rgba(30,77,58,.85), rgba(20,54,40,.80));color:#fff;border-color:rgba(255,255,255,.42);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+/* Keep the marigold top strips on the booking sheet and table buttons */
+.sheet-box{border-top:5px solid var(--marigold)}
+.table-btn{border-top:4px solid var(--marigold)}
+/* The booking sheet overlay itself is blurred, so the sheet glass pops */
+.sheet{background:rgba(15,10,6,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hamburger{backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);background:rgba(255,252,244,.45);border-color:rgba(255,255,255,.68)}
+@media (prefers-color-scheme: dark){.hamburger{background:rgba(58,47,34,.45);border-color:rgba(255,255,255,.30)}}
 
 /* ===== HEADER + NAV + HAMBURGER ===== */
-.site-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;margin:0 -16px 4px;border-radius:0 0 18px 18px}
+.site-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:max(10px, env(safe-area-inset-top)) 16px 10px;margin:0 -16px 4px;border-radius:0 0 18px 18px}
 .site-header .brand h1{font-size:24px}
 .site-header .brand p{margin:0}
 .nav-wrap{display:flex;align-items:center;gap:8px}
@@ -270,12 +298,9 @@ html,body{overflow-x:hidden}
     </div>
     <div class="nav-wrap">
       <nav class="nav-links" id="nav-links" aria-label="Main menu">
-        <a href="#viewer-shell" data-i18n="nav_view">View</a>
-        <a href="#plan-card" data-i18n="nav_plan">Floor plan</a>
         <a href="#tables-card" data-i18n="nav_tables">Tables</a>
         <a href="#menu-card" data-i18n="nav_menu">Menu</a>
         <a href="#bookings-card" data-i18n="nav_bookings">My bookings</a>
-        <a href="#about-card" data-i18n="nav_about">About</a>
       </nav>
       <button class="btn small lang-toggle" id="lang-toggle" aria-label="Switch between Hindi and English">हिन्दी</button>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -374,7 +399,7 @@ html,body{overflow-x:hidden}
       <button class="btn small" id="music-next" aria-label="Next song">Next ⏭</button>
       <button class="btn small" id="music-mute" aria-label="Mute or unmute">Sound: On</button>
     </div>
-    <p class="hint fs-hide">Drag to look around. Tap the floor to walk there. Tap a table or a chair to see its price — haan, daam pehle, khaana baad me. On a laptop use <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> or arrow keys. Press <span class="kbd">F</span> for fullscreen, because size matters.</p>
+    <p class="hint fs-hide">Drag to look around. Tap the floor to walk there. Tap a table to see its price — haan, daam pehle, khaana baad me. Tap a chair to sit in it and see the view from that seat; drag or tap the floor to stand up again. On a laptop use <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> or arrow keys. Press <span class="kbd">F</span> for fullscreen, because size matters.</p>
   </div>
   </div>
 
@@ -795,17 +820,23 @@ refreshAll();
 
 /* ================= NEW FEATURES: music, enter screen, VR, tour, menu, feedback, i18n ================= */
 
-/* The user scrolling resumes the tour. 'wheel'/'touchmove' are real user
-   gestures: programmatic scrolls (scrollIntoView after a table click, the
-   tour button, booking done) fire 'scroll' but never these, so they can no
-   longer swallow the user's next scroll and leave the tour paused. */
-function userScrolled(){ tourPaused=false; }
+/* SCROLL-ONLY TOUR: the camera moves ONLY while the user is really
+   scrolling (wheel / touch drag). There is no auto-play anywhere.
+   The tour arms the first time the user scrolls into the tour wrap —
+   never on the Enter screen, never by itself. */
+var seated=false, eyeH=1.7; /* seated = sitting on a chair (eye height 0.95) */
+function userScrolled(){
+  tourPaused=false;
+  if(!tourSkipped && !seated){
+    var p=tourProgress();
+    if(p>0 && p<1){ tourActive=true; }
+  }
+}
 window.addEventListener('wheel',userScrolled,{passive:true});
 window.addEventListener('touchmove',userScrolled,{passive:true});
 
-/* ---------- SCROLL TOUR + AUTO TOUR STATE ---------- */
+/* ---------- SCROLL TOUR STATE (no auto tour) ---------- */
 var tourCurve=null, tourActive=false, tourPaused=false, tourSkipped=false, tourT=0;
-var autoTour=false, autoT=0;
 var skipTourBtn=document.getElementById('skip-tour');
 var tourProgressEl=document.getElementById('tour-progress');
 var tourProgressFill=tourProgressEl?tourProgressEl.firstElementChild:null;
@@ -819,6 +850,7 @@ function tourProgress(){
 }
 function driveTour(t){
   if(!tourCurve||typeof camTarget==='undefined') return;
+  seated=false; eyeH=1.7; /* the tour walks standing up */
   t=Math.max(0,Math.min(1,t));
   var pt=tourCurve.getPointAt(t);
   camTarget.set(pt.x,1.7,pt.z);
@@ -834,19 +866,17 @@ function hideTourUI(){
   if(skipTourBtn) skipTourBtn.style.display='none';
   if(tourProgressEl) tourProgressEl.style.display='none';
 }
+/* "Take the tour" only scrolls you into the tour section and arms the
+   scroll-driven tour. It never plays the tour by itself — you drive the
+   camera by scrolling. */
 function startAutoTour(){
   if(!tourCurve||!window.__sceneReady) return;
-  autoTour=true; autoT=0; tourPaused=true;
-  var b=document.getElementById('tour-btn'); if(b) b.textContent='Stop tour';
+  tourSkipped=false; tourActive=true; tourPaused=false; seated=false; eyeH=1.7;
   document.getElementById('viewer-shell').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function stopAutoTour(){
-  if(!autoTour) return;
-  autoTour=false;
-  var b=document.getElementById('tour-btn'); if(b) b.textContent='Take the tour';
-}
+function stopAutoTour(){ tourActive=false; }
 document.getElementById('tour-btn').addEventListener('click',function(){
-  if(autoTour){ stopAutoTour(); } else { startAutoTour(); }
+  startAutoTour();
 });
 if(skipTourBtn) skipTourBtn.addEventListener('click',function(){
   tourSkipped=true; tourActive=false; stopAutoTour(); hideTourUI();
@@ -863,7 +893,15 @@ function initYtPlayer(){
     var holder=document.getElementById('yt-players');
     var div=document.createElement('div'); div.id='yt-player'; holder.appendChild(div);
     ytPlayer=new YT.Player('yt-player',{width:'1',height:'1',playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1},events:{
-      onReady:function(){ if(musicOn&&musicIdx>=0) playSong(musicIdx); },
+      onReady:function(){
+        /* Preload the entry song the moment the player is ready, so the
+           Enter tap only has to press play — no buffering delay. If the
+           user already tapped Enter while the player was loading, start
+           the song now. */
+        if(musicOn&&musicIdx>=0){ playSong(musicIdx); return; }
+        var ei=SONGS.findIndex(function(s){ return s.entry; });
+        if(ei>=0){ try{ ytPlayer.cueVideoById({videoId:SONGS[ei].yt,startSeconds:SONGS[ei].start,endSeconds:SONGS[ei].start+SONGS[ei].len}); }catch(e){} }
+      },
       onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED&&musicOn) nextSong(); }
     }});
   }catch(e){ ytPlayer=null; }
@@ -879,20 +917,28 @@ function playSong(i){
   lastSongAt=Date.now();
   if(!ytPlayer) return;
   try{
-    ytPlayer.loadVideoById({videoId:s.yt,startSeconds:s.start,endSeconds:s.start+s.len});
+    /* If this exact song is already cued (preloaded), just press play —
+       no reload, no buffering wait. */
+    var vd=null; try{ vd=ytPlayer.getVideoData(); }catch(e){}
+    if(vd&&vd.video_id===s.yt){ ytPlayer.seekTo(s.start,true); }
+    else { ytPlayer.loadVideoById({videoId:s.yt,startSeconds:s.start,endSeconds:s.start+s.len}); }
     if(musicMuted) ytPlayer.mute(); else ytPlayer.unMute();
     ytPlayer.playVideo();
   }catch(e){}
 }
 function startMusic(){
+  /* The entry song must start the instant Enter is tapped. If the YouTube
+     player is still loading, keep musicOn=true and let the player's
+     onReady callback start the song — never fail here. */
   musicOn=true;
+  if(musicIdx<0){ musicIdx=SONGS.findIndex(function(s){ return s.entry; }); if(musicIdx<0) musicIdx=0; }
   if(!ytPlayer) initYtPlayer();
   if(!ytPlayer){
+    /* API still loading: onReady will start the entry song. */
     var n=document.getElementById('song-name');
-    if(n) n.textContent='Music could not start \u2014 YouTube is blocked or offline here. The dhaba still works without it.';
-    musicOn=false; updateMusicBtns(); return;
+    if(n) n.textContent='Entry song is loading — it will start in a moment…';
+    updateMusicBtns(); return;
   }
-  if(musicIdx<0){ musicIdx=SONGS.findIndex(function(s){ return s.entry; }); if(musicIdx<0) musicIdx=0; }
   playSong(musicIdx); updateMusicBtns();
 }
 function pauseMusic(){
@@ -941,13 +987,13 @@ var isTouch=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches
 if(isTouch){ var et=document.getElementById('enter-tilt'); if(et) et.hidden=false; }
 document.getElementById('enter-btn').addEventListener('click',function(){
   enterOverlay.classList.add('hide');
-  tourActive=true; tourT=tourProgress();
+  tourActive=false; tourT=0; /* tour stays off until the user scrolls */
   if(fsSupported()) toggleFullscreen();
   startMusic();
 });
 document.getElementById('enter-skip').addEventListener('click',function(){
   enterOverlay.classList.add('hide');
-  tourActive=true; tourT=tourProgress();
+  tourActive=false; tourT=0; /* tour stays off until the user scrolls */
 });
 
 /* ---------- TILT HINT (portrait phones) ---------- */
@@ -1155,7 +1201,7 @@ try{
   var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
 
   var scene=new THREE.Scene();
   scene.background=new THREE.Color(0xbfd6e4); scene.fog=new THREE.Fog(0xbfd6e4, 26, 60);
@@ -1168,8 +1214,8 @@ try{
   /* Canvas textures */
   function flagstoneTexture(){
     var c=document.createElement('canvas'); c.width=c.height=512; var g=c.getContext('2d');
-    g.fillStyle='#9a7d5e'; g.fillRect(0,0,512,512);
-    var cols=['#a8896a','#97805f','#b09472','#8a7458'];
+    g.fillStyle='#93816c'; g.fillRect(0,0,512,512);
+    var cols=['#9c8a72','#8f7d66','#a8947a','#857461'];
     for(var y=0;y<4;y++)for(var x=0;x<4;x++){ g.fillStyle=cols[(x+y*3)%4]; var w=128,h=128; g.fillRect(x*w+4,y*h+4,w-8,h-8); }
     g.strokeStyle='#6e665a'; g.lineWidth=3; for(var i=0;i<=4;i++){ g.beginPath(); g.moveTo(i*128,0); g.lineTo(i*128,512); g.stroke(); g.beginPath(); g.moveTo(0,i*128); g.lineTo(512,i*128); g.stroke(); }
     g.strokeStyle='#b65c38'; g.lineWidth=2; for(var yy=0;yy<4;yy++)for(var xx=0;xx<4;xx++){ g.save(); g.translate(xx*128+64,yy*128+64); g.rotate(Math.PI/4); g.strokeRect(-22,-22,44,44); g.restore(); }
@@ -1189,13 +1235,13 @@ try{
     cane:new THREE.MeshStandardMaterial({color:0xc9a06a, roughness:0.85}),
     brass:new THREE.MeshStandardMaterial({color:0xc49a3c, roughness:0.3, metalness:0.9}),
     olive:new THREE.MeshStandardMaterial({color:0x5f7038, roughness:0.9}),
-    leaf:new THREE.MeshStandardMaterial({color:0x667c3e, roughness:0.95}),
+    leaf:new THREE.MeshStandardMaterial({color:0x5f7038, roughness:0.95}),
     white:new THREE.MeshStandardMaterial({color:0xf7f2e6, roughness:0.6}),
-    terracotta:new THREE.MeshStandardMaterial({color:0xb65c38, roughness:0.8}),
+    terracotta:new THREE.MeshStandardMaterial({color:0xa85c3c, roughness:0.8}),
     floor:new THREE.MeshStandardMaterial({map:flagstoneTexture(), roughness:0.9}),
     jali:new THREE.MeshStandardMaterial({map:jaliTexture(), roughness:0.8}),
-    marigold:new THREE.MeshStandardMaterial({color:0xe8960c, roughness:0.85}),
-    marigoldLight:new THREE.MeshStandardMaterial({color:0xf5b93f, roughness:0.85}),
+    marigold:new THREE.MeshStandardMaterial({color:0xd18a1d, roughness:0.85}),
+    marigoldLight:new THREE.MeshStandardMaterial({color:0xdfa93e, roughness:0.85}),
     deepgreen:new THREE.MeshStandardMaterial({color:0x1e4d3a, roughness:0.85}),
     glass:new THREE.MeshStandardMaterial({color:0xdfeaf0, roughness:0.1, metalness:0.1, transparent:true, opacity:0.35})
   };
@@ -1267,18 +1313,159 @@ try{
   [[6.2,0.6],[11,0.6],[6.2,6.2],[11,6.2]].forEach(function(p){ box(0.18,2.8,0.18,MAT.walnut,p[0],1.4,p[1]); });
   for(var px=0;px<5;px++){ box(0.12,0.12,6.0,MAT.walnut,6.4+px*1.1,2.85,3.4); }
 
+  /* ---------- TERRACE SKYLINE + WINDOW ILLUSION (not a whole world) ----------
+     One small animated canvas: sky gradient + skyline with lit windows +
+     a road with moving cars. It is the view through the windows and the
+     backdrop behind the terrace — an illusion of a city, cheap to draw. */
+  var cityCanvas=document.createElement('canvas'); cityCanvas.width=512; cityCanvas.height=256;
+  var cityCtx=cityCanvas.getContext('2d');
+  var cityTex=new THREE.CanvasTexture(cityCanvas); cityTex.colorSpace=THREE.SRGBColorSpace;
+  var cityCars=[{x:40,s:0.9,c:'#e8b84b'},{x:210,s:1.25,c:'#7fb3d5'},{x:370,s:0.8,c:'#c96a5a'}];
+  var cityTick=0;
+  function drawCity(){
+    var g=cityCtx, W=512, H=256, night=currentLight==='night', sunset=currentLight==='sunset';
+    var sky=g.createLinearGradient(0,0,0,H);
+    if(sunset){ sky.addColorStop(0,'#e8863a'); sky.addColorStop(0.55,'#f2b06a'); sky.addColorStop(1,'#7a4a3a'); }
+    else if(night){ sky.addColorStop(0,'#101a2e'); sky.addColorStop(0.6,'#1d2f4d'); sky.addColorStop(1,'#0a1220'); }
+    else { sky.addColorStop(0,'#9ec8e8'); sky.addColorStop(0.6,'#cfe4ef'); sky.addColorStop(1,'#e8dcc3'); }
+    g.fillStyle=sky; g.fillRect(0,0,W,H);
+    g.fillStyle=night?'#e8ecf2': sunset?'#ffd27a':'#fff3c4';
+    g.beginPath(); g.arc(night?430:90, night?42:52, night?16:22, 0, Math.PI*2); g.fill();
+    var i, bx=0;
+    g.fillStyle=night?'#1a2438': sunset?'#8a6a72':'#7d8aa0';
+    for(i=0;i<14;i++){ var bw=26+((i*29)%22), bh=42+((i*37)%64); g.fillRect(bx,H-96-bh,bw,bh+96); bx+=bw+4; }
+    bx=-6;
+    for(i=0;i<11;i++){
+      var bw2=34+((i*31)%20), bh2=62+((i*41)%72);
+      g.fillStyle=night?'#232d42': sunset?'#5f4450':'#5d6a80';
+      g.fillRect(bx,H-72-bh2,bw2,bh2+72);
+      if(night||sunset){
+        g.fillStyle='#ffd27a';
+        for(var wy=0;wy<5;wy++) for(var wx=0;wx<3;wx++){ if(((i*7+wy*3+wx)%4)<2) g.fillRect(bx+6+wx*10, H-72-bh2+10+wy*13, 5, 7); }
+      }
+      bx+=bw2+8;
+    }
+    g.fillStyle='#2e2a26'; g.fillRect(0,H-34,W,34);
+    g.fillStyle='#e8b84b'; for(var d=0;d<W;d+=32) g.fillRect(d,H-18,16,3);
+    cityCars.forEach(function(car){
+      g.fillStyle=car.c; g.fillRect(car.x,H-30,26,11);
+      g.fillStyle='#1d1812'; g.fillRect(car.x+5,H-32,12,5);
+      g.fillStyle='#fff3c4'; g.fillRect(car.x+24,H-27,4,4);
+      g.fillStyle='#ff5a4a'; g.fillRect(car.x-2,H-27,3,4);
+    });
+    cityTex.needsUpdate=true;
+  }
+  drawCity();
+  /* Windows on the inside walls — the city moves outside them */
+  function cityWindow(x,y,z,ry){
+    var g=new THREE.Group();
+    var frame=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.8,0.08), MAT.white); g.add(frame);
+    var view=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.5), new THREE.MeshStandardMaterial({map:cityTex, roughness:0.4, emissive:0xffffff, emissiveMap:cityTex, emissiveIntensity:0.25}));
+    view.position.z=0.05; g.add(view);
+    var barV=new THREE.Mesh(new THREE.BoxGeometry(0.06,1.5,0.05), MAT.walnutDark); barV.position.z=0.07; g.add(barV);
+    var barH=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.06,0.05), MAT.walnutDark); barH.position.z=0.07; g.add(barH);
+    g.position.set(x,y,z); g.rotation.y=ry; scene.add(g);
+  }
+  cityWindow(-7.44,2.4,-3.5,Math.PI/2);
+  cityWindow(-7.44,2.4,4.5,Math.PI/2);
+  /* Skyline backdrops behind the terrace (east + south edges) */
+  function skylineBackdrop(w,h,x,y,z,ry){
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:cityTex, roughness:0.9, emissive:0xffffff, emissiveMap:cityTex, emissiveIntensity:0.18, side:THREE.DoubleSide}));
+    m.position.set(x,y,z); m.rotation.y=ry; scene.add(m); return m;
+  }
+  skylineBackdrop(10,3.6,13.0,2.4,3.4,-Math.PI/2);
+  skylineBackdrop(10,3.6,8.6,2.4,7.9,Math.PI);
+  /* Terrace string lights across the pergola */
+  function stringLights(x1,z1,x2,z2){
+    var n=14;
+    for(var i=0;i<=n;i++){
+      var t=i/n;
+      var bx=x1+(x2-x1)*t, bz=z1+(z2-z1)*t;
+      var by=2.68-Math.sin(t*Math.PI)*0.3;
+      var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,8), new THREE.MeshStandardMaterial({color:0xffd9a0, emissive:0xffb85c, emissiveIntensity:2.4}));
+      bulb.position.set(bx,by,bz); scene.add(bulb);
+    }
+  }
+  stringLights(6.2,1.2,11.0,1.2);
+  stringLights(6.2,5.8,11.0,5.8);
+  stringLights(6.2,1.2,6.2,5.8);
+  /* Terrace railing (south + east edges) */
+  function terraceRailing(x1,z1,x2,z2){
+    var len=Math.hypot(x2-x1,z2-z1);
+    var rail=new THREE.Mesh(new THREE.BoxGeometry(len,0.06,0.06), MAT.walnutDark);
+    rail.position.set((x1+x2)/2,1.05,(z1+z2)/2); rail.rotation.y=-Math.atan2(z2-z1,x2-x1); scene.add(rail);
+    var n=Math.floor(len/1.1);
+    for(var i=0;i<=n;i++){ var t=i/n; var post=new THREE.Mesh(new THREE.BoxGeometry(0.06,1.05,0.06), MAT.walnutDark); post.position.set(x1+(x2-x1)*t,0.53,z1+(z2-z1)*t); scene.add(post); }
+  }
+  terraceRailing(6.0,6.9,11.2,6.9);
+  terraceRailing(11.2,0.2,11.2,6.9);
+  /* Rooftop sign on the pergola — the terrace is the top floor */
+  var roofTex=textTexture(512,96,function(g,w,h){
+    g.fillStyle='#3f2a1e'; g.fillRect(0,0,w,h);
+    g.fillStyle='#e8b84b'; g.font='bold 44px Georgia'; g.textAlign='center'; g.fillText('ROOFTOP  •  TOP FLOOR',w/2,62);
+  });
+  posterPlane(roofTex,2.6,0.5,8.6,2.6,0.55,0);
+
+  /* ---------- CHANDELIERS + FALSE CEILING ON THE TOP FLOOR (terrace) ----------
+     Brass-ring chandeliers with warm glowing bulbs over the terrace tables,
+     plus a warm wood false-ceiling panel with recessed light strips under
+     the pergola. Only two PointLights — the scene stays fast. */
+  var terraceLights=[];
+  function chandelier(x,z){
+    var g=new THREE.Group();
+    var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.5,8), MAT.walnutDark); rod.position.y=2.6; g.add(rod);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.045,10,28), MAT.brass); ring.rotation.x=Math.PI/2; ring.position.y=2.32; g.add(ring);
+    var ring2=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.04,10,24), MAT.brass); ring2.rotation.x=Math.PI/2; ring2.position.y=2.18; g.add(ring2);
+    for(var i=0;i<6;i++){
+      var a=(i/6)*Math.PI*2;
+      var b=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8), new THREE.MeshStandardMaterial({color:0xffe2b0, emissive:0xffc37a, emissiveIntensity:2.6}));
+      b.position.set(Math.cos(a)*0.42,2.32,Math.sin(a)*0.42); g.add(b);
+      var holder=new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,0.14,6), MAT.brass); holder.position.set(Math.cos(a)*0.42,2.22,Math.sin(a)*0.42); g.add(holder);
+    }
+    var drop=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10), new THREE.MeshStandardMaterial({color:0xffe2b0, emissive:0xffc37a, emissiveIntensity:2.6}));
+    drop.position.y=2.05; g.add(drop);
+    var pl=new THREE.PointLight(0xffc37a, 5, 8, 1.6); pl.position.y=2.1; g.add(pl); terraceLights.push(pl);
+    g.position.set(x,0,z); scene.add(g);
+  }
+  chandelier(7.6,2.6); chandelier(10.0,4.2);
+  /* False ceiling: warm wood panel + recessed warm light strips under the pergola */
+  box(4.9,0.06,5.9,MAT.cane,8.6,2.78,3.4).castShadow=false;
+  [[6.6,1.4],[8.6,1.4],[10.6,1.4],[6.6,5.4],[8.6,5.4],[10.6,5.4]].forEach(function(p){
+    var strip=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.03,0.16), new THREE.MeshStandardMaterial({color:0xffe2b0, emissive:0xffc37a, emissiveIntensity:1.8}));
+    strip.position.set(p[0],2.74,p[1]); scene.add(strip);
+  });
+
   /* Potted trees */
   function oliveTree(x,z,s){
     var g=new THREE.Group();
     var pot=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.26,0.5,14),MAT.terracotta); pot.position.y=0.25; pot.castShadow=true; g.add(pot);
     var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.09,1.1,8),MAT.walnutDark); trunk.position.y=1.0; g.add(trunk);
-    [[0,1.95,0,0.75],[0.4,1.7,0.2,0.5],[-0.35,1.75,-0.15,0.55]].forEach(function(b){ var f=new THREE.Mesh(new THREE.SphereGeometry(b[3],14,12),MAT.leaf); f.position.set(b[0],b[1],b[2]); f.castShadow=true; g.add(f); });
+    var leafCols=[0x4a6b2f,0x5d7a35,0x6b8a3e,0x3f6128];
+    [[0,1.95,0,0.75],[0.42,1.72,0.2,0.52],[-0.38,1.76,-0.18,0.56],[0.15,2.25,-0.1,0.5],[-0.2,1.6,0.35,0.42],[0.35,1.55,-0.3,0.4]].forEach(function(b,i){
+      var f=new THREE.Mesh(new THREE.SphereGeometry(b[3],14,12), new THREE.MeshStandardMaterial({color:leafCols[i%4], roughness:0.95}));
+      f.position.set(b[0],b[1],b[2]); f.scale.y=0.82; f.castShadow=true; g.add(f);
+    });
+    g.position.set(x,0,z); g.scale.setScalar(s||1); scene.add(g);
+  }
+  /* Leafy potted plants: lots of small leaves in varied greens, not flat cones */
+  function leafyPlant(x,z,s){
+    var g=new THREE.Group();
+    var pot=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.2,0.38,14),MAT.terracotta); pot.position.y=0.19; pot.castShadow=true; g.add(pot);
+    var leafCols=[0x4a6b2f,0x5d7a35,0x6b8a3e,0x3f6128,0x7a9a4a];
+    for(var i=0;i<8;i++){
+      var a=(i/8)*Math.PI*2, r=0.14+((i*37)%10)/60;
+      var lf=new THREE.Mesh(new THREE.SphereGeometry(0.16+((i*23)%10)/70,10,8), new THREE.MeshStandardMaterial({color:leafCols[i%5], roughness:0.95}));
+      lf.position.set(Math.cos(a)*r, 0.55+((i*29)%10)/28, Math.sin(a)*r); lf.scale.y=0.75; lf.castShadow=true; g.add(lf);
+    }
+    var top=new THREE.Mesh(new THREE.SphereGeometry(0.24,12,10), new THREE.MeshStandardMaterial({color:0x5d7a35, roughness:0.95})); top.position.y=0.95; top.scale.y=0.85; top.castShadow=true; g.add(top);
     g.position.set(x,0,z); g.scale.setScalar(s||1); scene.add(g);
   }
   oliveTree(-1.2,6.3,0.9); oliveTree(11.2,6.6,1.1); oliveTree(6.3,-5.2,0.9); oliveTree(-6.9,-4.8,1);
+  leafyPlant(-6.9,5.9,1); leafyPlant(5.3,6.3,1); leafyPlant(11.0,6.5,0.9); leafyPlant(6.1,6.7,0.9);
   /* Marigold planters on the terrace */
   [[6.0,0.2],[11.2,0.2],[6.0,6.6],[11.2,6.6]].forEach(function(pp){
     var planter=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.24,0.42,12),MAT.terracotta); planter.position.set(pp[0],0.32,pp[1]); planter.castShadow=true; scene.add(planter);
+    for(var lf2=0;lf2<3;lf2++){ var lb=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8), new THREE.MeshStandardMaterial({color:[0x4a6b2f,0x5d7a35,0x3f6128][lf2], roughness:0.95})); lb.position.set(pp[0]+Math.cos(lf2*2.1)*0.14,0.52,pp[1]+Math.sin(lf2*2.1)*0.14); scene.add(lb); }
     for(var mf=0;mf<6;mf++){ var fl2=new THREE.Mesh(new THREE.SphereGeometry(0.09,8,8), mf%2?MAT.marigold:MAT.marigoldLight); fl2.position.set(pp[0]+Math.cos(mf)*0.16,0.62,pp[1]+Math.sin(mf)*0.16); scene.add(fl2); }
   });
 
@@ -1340,6 +1527,31 @@ try{
     g.fillStyle='#e8b84b'; g.font='bold 16px Georgia'; g.fillText('PET BHAR KE KHAO',w/2,260);
   });
   posterPlane(poster3,1.3,1.65,5.72,2.0,3.0,-Math.PI/2);
+  /* ---- MORE POSTERS (filmy + meme), every area, eye level, facing the walkways ---- */
+  function quickPoster(bg,fg,accent,title,lines){
+    return textTexture(256,320,function(g,w,h){
+      g.fillStyle=bg; g.fillRect(0,0,w,h);
+      g.strokeStyle=accent; g.lineWidth=8; g.strokeRect(6,6,w-12,h-12);
+      g.fillStyle=fg; g.font='bold 27px Georgia'; g.textAlign='center';
+      var y=74; title.forEach(function(t){ g.fillText(t,w/2,y); y+=34; });
+      g.fillStyle=accent; g.font='18px Georgia';
+      lines.forEach(function(t){ g.fillText(t,w/2,y); y+=26; });
+      g.fillStyle=fg; g.font='bold 15px Georgia'; g.fillText('- Aashi ka Dhaba',w/2,h-24);
+    });
+  }
+  /* Back wall, dining hall */
+  posterPlane(quickPoster('#2b2118','#f7f2e6','#e8960c',['SHOLAY','DHABA'],['Kitne thali the?','Bas ek aur, Gabbar!']),1.3,1.65,-1.5,2.1,-6.0,0);
+  posterPlane(quickPoster('#f7f2e6','#2b2118','#b65c38',['THALI OF','THE DAY'],['Aaj ka special:','Aashi Special Thali ₹249']),1.3,1.65,2.5,2.1,-6.0,0);
+  /* Left wall, dining hall */
+  posterPlane(quickPoster('#1e4d3a','#fff','#e8b84b',['GARAM CHAI'],['Kulhad wali, adrak wali,','thandi hawa mein garam.']),1.3,1.65,-7.4,2.1,-2.5,Math.PI/2);
+  /* Divider, bar side */
+  posterPlane(quickPoster('#5c3d2e','#fff','#e8b84b',['CHAI BAR'],['Masala chai, lassi,','nimbu paani — sab milega.']),1.3,1.65,6.08,2.1,0.5,Math.PI/2);
+  /* Divider, terrace side */
+  posterPlane(quickPoster('#3a2c1e','#f7f2e6','#e8960c',['TERRACE','SUNSET'],['Shaam ko yahan baitho,','suraj ko bye bolo.']),1.3,1.65,6.08,2.2,4.8,Math.PI/2);
+  /* Back wall, bar side */
+  posterPlane(quickPoster('#7a2e16','#fff','#e8b84b',['BAR MENU'],['Chai ₹49 · Lassi ₹79','Jamun ₹99 — pet bhar ke.']),1.3,1.65,11.0,2.1,-6.0,0);
+  /* Front wall, facing the dining hall */
+  posterPlane(quickPoster('#f7f2e6','#b65c38','#1e4d3a',['SELFIE','POINT'],['Photo lo, tag karo,','thali free nahi milegi.']),1.3,1.65,0.5,2.1,6.85,Math.PI);
   /* RECEPTION sign on the host desk + bell + plant */
   var recTex=textTexture(512,128,function(g,w,h){
     g.fillStyle='#3f2a1e'; g.fillRect(0,0,w,h);
@@ -1349,7 +1561,10 @@ try{
   posterPlane(recTex,1.7,0.42,-5.3,0.62,3.72,0);
   (function(){ var bell=new THREE.Mesh(new THREE.SphereGeometry(0.09,14,10), MAT.brass); bell.position.set(-5.85,1.14,3.4); bell.castShadow=true; scene.add(bell);
     var pot=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.11,0.2,12), MAT.terracotta); pot.position.set(-4.75,1.16,3.4); scene.add(pot);
-    var bush=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,10), MAT.leaf); bush.position.set(-4.75,1.42,3.4); scene.add(bush); })();
+    [[0,1.44,0,0.16],[0.1,1.36,0.05,0.12],[-0.09,1.38,-0.04,0.12]].forEach(function(b,i){
+      var lb=new THREE.Mesh(new THREE.SphereGeometry(b[3],12,10), new THREE.MeshStandardMaterial({color:[0x4a6b2f,0x5d7a35,0x3f6128][i], roughness:0.95}));
+      lb.position.set(-4.75+b[0],b[1],3.4+b[2]); scene.add(lb);
+    }); })();
   /* Extra marigold toran along the back wall + hanging lanterns */
   garland(-0.5,3.9,-6.0,26); garland(3.5,3.9,-6.0,20);
   function lantern(x,z){
@@ -1462,13 +1677,31 @@ try{
     var g=new THREE.Group();
     function plate(r){ var p=new THREE.Mesh(new THREE.CylinderGeometry(r,r*0.9,0.04,20), new THREE.MeshStandardMaterial({color:0xd8d2c4, roughness:0.35, metalness:0.4})); p.position.y=0.02; g.add(p); return p; }
     function bowl(r,col){ var b=new THREE.Mesh(new THREE.CylinderGeometry(r,r*0.8,0.09,16), new THREE.MeshStandardMaterial({color:col, roughness:0.5})); b.position.y=0.06; g.add(b); return b; }
+    /* Realistic garnish: tiny coriander leaves + cream dots make curries look cooked, not plastic */
+    function garnish(x,y,z){
+      var c1=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6), new THREE.MeshStandardMaterial({color:0x3f6128, roughness:0.9})); c1.scale.y=0.4; c1.position.set(x,y,z); g.add(c1);
+      var c2=new THREE.Mesh(new THREE.SphereGeometry(0.014,8,6), new THREE.MeshStandardMaterial({color:0xf7f2e6, roughness:0.4})); c2.scale.y=0.4; c2.position.set(x+0.03,y,z+0.02); g.add(c2);
+    }
     if(id==='thali'){ plate(0.3); bowl(0.09,0xc96a1e).position.set(-0.12,0.06,0.06); bowl(0.09,0x5f7038).position.set(0.12,0.06,0.06); bowl(0.09,0xb65c38).position.set(0,0.06,-0.12);
-      var naan=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,8), new THREE.MeshStandardMaterial({color:0xe8c98a, roughness:0.8})); naan.scale.set(1,0.35,1.3); naan.position.set(0.02,0.06,0.12); g.add(naan); }
-    else if(id==='naan'){ var n2=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,8), new THREE.MeshStandardMaterial({color:0xe8c98a, roughness:0.8})); n2.scale.set(1,0.3,1.4); n2.position.y=0.05; g.add(n2); }
-    else if(id==='dal'||id==='paneer'||id==='chicken'){ bowl(0.16, id==='dal'?0x8a5a2a: id==='paneer'?0xc96a1e:0x7a2e16); var top=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,8), new THREE.MeshStandardMaterial({color: id==='dal'?0xa8763a: id==='paneer'?0xd97b2e:0x8a3418, roughness:0.6})); top.scale.y=0.45; top.position.y=0.1; g.add(top); }
-    else if(id==='biryani'){ bowl(0.17,0xd8d2c4); var mound=new THREE.Mesh(new THREE.SphereGeometry(0.13,12,8), new THREE.MeshStandardMaterial({color:0xe8c34a, roughness:0.8})); mound.scale.y=0.6; mound.position.y=0.12; g.add(mound); }
-    else if(id==='chai'){ var gl=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.045,0.14,12), new THREE.MeshStandardMaterial({color:0xc98d4a, roughness:0.2, transparent:true, opacity:0.9})); gl.position.y=0.09; g.add(gl); }
-    else if(id==='lassi'){ var lg=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.18,12), new THREE.MeshStandardMaterial({color:0xf7f2e6, roughness:0.3})); lg.position.y=0.11; g.add(lg); }
+      var naan=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,8), new THREE.MeshStandardMaterial({color:0xe8c98a, roughness:0.8})); naan.scale.set(1,0.35,1.3); naan.position.set(0.02,0.06,0.12); g.add(naan);
+      var papad=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.012,18), new THREE.MeshStandardMaterial({color:0xd8b878, roughness:0.7})); papad.position.set(-0.14,0.05,-0.13); papad.rotation.z=0.15; g.add(papad);
+      var salad=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.03,0.05), new THREE.MeshStandardMaterial({color:0x7a9a4a, roughness:0.8})); salad.position.set(0.14,0.05,-0.12); g.add(salad);
+      garnish(-0.12,0.12,0.06); garnish(0.12,0.12,0.06); }
+    else if(id==='naan'){ var n2=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,8), new THREE.MeshStandardMaterial({color:0xe8c98a, roughness:0.8})); n2.scale.set(1,0.3,1.4); n2.position.y=0.05; g.add(n2);
+      var butter=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.02,0.04), new THREE.MeshStandardMaterial({color:0xf2d06a, roughness:0.4})); butter.position.set(0.02,0.1,0); g.add(butter);
+      [[-0.06,0.05],[0.07,-0.04]].forEach(function(p){ var ch=new THREE.Mesh(new THREE.SphereGeometry(0.015,8,6), new THREE.MeshStandardMaterial({color:0x5a3a22, roughness:0.9})); ch.position.set(p[0],0.1,p[1]); g.add(ch); }); }
+    else if(id==='dal'||id==='paneer'||id==='chicken'){ bowl(0.16, id==='dal'?0x8a5a2a: id==='paneer'?0xc96a1e:0x7a2e16); var top=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,8), new THREE.MeshStandardMaterial({color: id==='dal'?0xa8763a: id==='paneer'?0xd97b2e:0x8a3418, roughness:0.6})); top.scale.y=0.45; top.position.y=0.1; g.add(top);
+      garnish(-0.04,0.15,0.03); garnish(0.05,0.15,-0.02);
+      if(id==='paneer'){ [[-0.05,0.02],[0.04,-0.03]].forEach(function(p){ var pc=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.02,0.035), new THREE.MeshStandardMaterial({color:0xf2e2c4, roughness:0.6})); pc.position.set(p[0],0.15,p[1]); g.add(pc); }); } }
+    else if(id==='biryani'){ bowl(0.17,0xd8d2c4); var mound=new THREE.Mesh(new THREE.SphereGeometry(0.13,12,8), new THREE.MeshStandardMaterial({color:0xe8c34a, roughness:0.8})); mound.scale.y=0.6; mound.position.y=0.12; g.add(mound);
+      var raita=bowl(0.06,0xf7f2e6); raita.position.set(0.2,0.06,0.12);
+      [[-0.05,0.04],[0.06,-0.03],[0,0.06]].forEach(function(p){ var on=new THREE.Mesh(new THREE.SphereGeometry(0.014,8,6), new THREE.MeshStandardMaterial({color:0x8a5a2a, roughness:0.8})); on.position.set(p[0],0.17,p[1]); g.add(on); }); }
+    else if(id==='chai'){ /* kulhad (clay cup) with frothy top */
+      var kg=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.04,0.13,12), new THREE.MeshStandardMaterial({color:0xa85c3c, roughness:0.85})); kg.position.y=0.085; g.add(kg);
+      var foam=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.015,12), new THREE.MeshStandardMaterial({color:0xe8c98a, roughness:0.6})); foam.position.y=0.15; g.add(foam); }
+    else if(id==='lassi'){ var lg=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.18,12), new THREE.MeshStandardMaterial({color:0xf7f2e6, roughness:0.3})); lg.position.y=0.11; g.add(lg);
+      var malai=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.015,12), new THREE.MeshStandardMaterial({color:0xfffbe8, roughness:0.35})); malai.position.y=0.2; g.add(malai);
+      [[-0.02,0.01],[0.025,-0.01]].forEach(function(p){ var ps=new THREE.Mesh(new THREE.SphereGeometry(0.011,8,6), new THREE.MeshStandardMaterial({color:0x5d7a35, roughness:0.8})); ps.position.set(p[0],0.21,p[1]); g.add(ps); }); }
     else if(id==='jamun'){ plate(0.16); var j1=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,10), new THREE.MeshStandardMaterial({color:0x6e2f16, roughness:0.4})); j1.position.set(-0.05,0.08,0); g.add(j1); var j2=j1.clone(); j2.position.x=0.05; g.add(j2); }
     g.userData.dishId=id; g.userData.price=dishById(id).price;
     return g;
@@ -1634,14 +1867,14 @@ try{
 
   /* Lights */
   var amb=new THREE.AmbientLight(0xfff2dd, 0.75); scene.add(amb);
-  var sun=new THREE.DirectionalLight(0xffe9c4, 1.6); sun.position.set(8,12,6); sun.castShadow=true;
+  var sun=new THREE.DirectionalLight(0xffe9c4, 1.45); sun.position.set(8,12,6); sun.castShadow=true;
   sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-14; sun.shadow.camera.right=14; sun.shadow.camera.top=14; sun.shadow.camera.bottom=-14;
   scene.add(sun);
   var fill=new THREE.DirectionalLight(0xdfeaf5, 0.35); fill.position.set(-6,8,-4); scene.add(fill);
 
   var MODES={
-    day:{bg:0xcfe0d8, fog:0xcfe0d8, amb:0.9, ambCol:0xfff1d6, sun:1.65, sunCol:0xffeec2, sunPos:[8,13,6], lamp:6, exp:1.08},
-    sunset:{bg:0xe8a06a, fog:0xe0a173, amb:0.55, ambCol:0xffd9b0, sun:1.15, sunCol:0xff9a4d, sunPos:[-11,4.5,7], lamp:16, exp:1.02},
+    day:{bg:0xcfe0d8, fog:0xcfe0d8, amb:0.85, ambCol:0xfff1d6, sun:1.45, sunCol:0xffeec2, sunPos:[8,13,6], lamp:6, exp:1.02},
+    sunset:{bg:0xe8a06a, fog:0xe0a173, amb:0.55, ambCol:0xffd9b0, sun:1.15, sunCol:0xff9a4d, sunPos:[-11,4.5,7], lamp:16, exp:1.0},
     night:{bg:0x141c2a, fog:0x141c2a, amb:0.22, ambCol:0x8fa8c8, sun:0.25, sunCol:0x9db8dd, sunPos:[-6,10,-4], lamp:22, exp:0.95}
   };
   var currentLight='day';
@@ -1652,6 +1885,7 @@ try{
     sun.intensity=m.sun; sun.color.set(m.sunCol); sun.position.set(m.sunPos[0],m.sunPos[1],m.sunPos[2]);
     lampLights.forEach(function(l){ l.intensity=m.lamp; });
     renderer.toneMappingExposure=m.exp;
+    if(typeof drawCity==='function') drawCity(); /* sky + skyline follow the light mode */
     document.querySelectorAll('.light-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.light===mode); });
   }
   document.querySelectorAll('.light-btn').forEach(function(b){ b.addEventListener('click',function(){ setLight(b.dataset.light); }); });
@@ -1662,6 +1896,7 @@ try{
   var currentZone='entrance';
   function goZone(key){
     var z=ZONES[key]; if(!z) return; currentZone=key;
+    seated=false; eyeH=1.7;
     camTarget.set(z.cam.x,1.7,z.cam.z); targetYaw=z.yaw;
     document.getElementById('hud-zone').textContent='You are at: '+z.name;
     document.querySelectorAll('.zone-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.zone===key); });
@@ -1719,18 +1954,44 @@ try{
     mm.appendChild(svg);
   })();
   window.__goNearTable=function(t){
+    seated=false; eyeH=1.7;
     tourPaused=true;
     camTarget.set(THREE.MathUtils.clamp(t.x, -6.8, 11), 1.7, THREE.MathUtils.clamp(t.z+2.6, -5, 6.6));
     targetYaw=0;
     document.getElementById('hud-zone').textContent='You are at: '+t.zone;
   };
+  /* ---------- SIT-DOWN VIEW: tap a chair, sit in it ----------
+     First-person view from that exact chair: eye height of a seated
+     person (~0.95), at the chair, facing the table and whoever sits
+     across. Drag, move keys, tapping the floor or another table stands
+     you back up. */
+  function sitOnChair(tid, mesh){
+    var t=TABLES.find(function(x){ return x.id===tid; }); if(!t) return;
+    var ch=mesh.parent; /* seat/back/cushion are children of the chair group */
+    var wx=t.x+(ch?ch.position.x:0), wz=t.z+(ch?ch.position.z:0);
+    seated=true; eyeH=0.95; tourPaused=true;
+    camTarget.set(THREE.MathUtils.clamp(wx,-6.8,11), 0.95, THREE.MathUtils.clamp(wz,-5,6.6));
+    targetYaw=ch?ch.rotation.y:0; /* chair rotation already faces the table */
+    document.getElementById('hud-zone').textContent='Sitting at '+t.label+' — drag or tap the floor to stand up';
+    document.getElementById('hud-table').textContent=t.label+' · '+t.zone+' · Min. spend ₹'+t.spend.toLocaleString('en-IN');
+  }
+  function standUp(){ if(!seated) return; seated=false; eyeH=1.7; camTarget.y=1.7; }
   goZone('entrance'); camPos.copy(camTarget);
-  /* Tour path: entrance -> dining hall -> bar -> terrace and back */
+  /* Tour path: a full loop through EVERY area — entrance -> reception ->
+     dining hall (south aisle, past all tables) -> around the bar counter
+     (full loop: west side, behind the counter, east side) -> terrace
+     (east edge, south edge, past the skyline) -> back to entrance.
+     The path stays in the walkways, clear of seated customers. */
   tourCurve=new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-6.4,1.7,5.4), new THREE.Vector3(-2,1.7,5.2), new THREE.Vector3(0,1.7,2.5),
-    new THREE.Vector3(2,1.7,-1), new THREE.Vector3(6,1.7,-1.5), new THREE.Vector3(8.4,1.7,1.6),
-    new THREE.Vector3(8.6,1.7,6.8), new THREE.Vector3(4,1.7,5.5), new THREE.Vector3(0,1.7,3),
-    new THREE.Vector3(-5,1.7,5.2)
+    new THREE.Vector3(-6.4,1.7,5.4), new THREE.Vector3(-5.0,1.7,4.9), new THREE.Vector3(-2.0,1.7,5.0),
+    new THREE.Vector3(-1.5,1.7,3.8), new THREE.Vector3(0.5,1.7,4.1), new THREE.Vector3(2.5,1.7,4.0),
+    new THREE.Vector3(4.5,1.7,2.8), new THREE.Vector3(5.9,1.7,1.4), new THREE.Vector3(6.6,1.7,0.5),
+    new THREE.Vector3(7.2,1.7,-1.2), new THREE.Vector3(6.4,1.7,-3.6), new THREE.Vector3(6.4,1.7,-5.6),
+    new THREE.Vector3(7.8,1.7,-5.8), new THREE.Vector3(10.4,1.7,-5.8), new THREE.Vector3(10.95,1.7,-4.4),
+    new THREE.Vector3(10.95,1.7,-2.0), new THREE.Vector3(10.9,1.7,0.2), new THREE.Vector3(10.8,1.7,2.2),
+    new THREE.Vector3(10.6,1.7,5.6), new THREE.Vector3(8.6,1.7,6.6), new THREE.Vector3(6.8,1.7,5.8),
+    new THREE.Vector3(6.2,1.7,4.6), new THREE.Vector3(4.5,1.7,4.6), new THREE.Vector3(2.0,1.7,5.0),
+    new THREE.Vector3(-2.0,1.7,5.0), new THREE.Vector3(-6.4,1.7,5.4)
   ]);
   /* Bridges so the page-level features can reach scene functions */
   window.__goZone=goZone; window.__setLight=setLight;
@@ -1749,7 +2010,7 @@ try{
   /* Pointer: drag look + click select/move */
   var ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
   var dragging=false, moved=0, lastX=0, lastY=0, downX=0, downY=0;
-  canvas.addEventListener('pointerdown',function(e){ dragging=true; moved=0; lastX=downX=e.clientX; lastY=downY=e.clientY; canvas.setPointerCapture(e.pointerId); tourPaused=true; stopAutoTour(); });
+  canvas.addEventListener('pointerdown',function(e){ dragging=true; moved=0; lastX=downX=e.clientX; lastY=downY=e.clientY; canvas.setPointerCapture(e.pointerId); tourPaused=true; standUp(); stopAutoTour(); });
   canvas.addEventListener('pointermove',function(e){
     if(!dragging||vrOn) return;
     var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
@@ -1766,11 +2027,12 @@ try{
     if(hits.length){
       var o=hits[0].object, tid=o.userData.tableId;
       if(o.userData.dishId){ selectTable(tid,false); highlightDish(tid,o.userData.dishId); }
-      else { selectTable(tid, !!o.userData.isChair); }
+      else if(o.userData.isChair){ selectTable(tid,false); sitOnChair(tid,o); }
+      else { selectTable(tid, true); }
       document.getElementById('info-card').scrollIntoView({behavior:'smooth',block:'nearest'}); return;
     }
     var fh=ray.intersectObject(floor,false);
-    if(fh.length){ var p=fh[0].point; camTarget.set(THREE.MathUtils.clamp(p.x,-6.9,11.2),1.7,THREE.MathUtils.clamp(p.z,-5.2,6.7)); }
+    if(fh.length){ var p=fh[0].point; standUp(); camTarget.set(THREE.MathUtils.clamp(p.x,-6.9,11.2),1.7,THREE.MathUtils.clamp(p.z,-5.2,6.7)); }
   });
 
   /* Keys + on-screen move */
@@ -1803,13 +2065,9 @@ try{
       if(!sheetOpen && (keys['d']||keys['arrowright'])){ camTarget.x+=c*sp; camTarget.z-=s*sp; }
       if(!sheetOpen && keys['q']) targetYaw+=1.6*dt; if(!sheetOpen && keys['e']) targetYaw-=1.6*dt;
       /* user drove the camera with keys: pause the tour */
-      if(!sheetOpen&&(keys['w']||keys['a']||keys['s']||keys['d']||keys['arrowup']||keys['arrowdown']||keys['arrowleft']||keys['arrowright']||keys['q']||keys['e'])){ tourPaused=true; stopAutoTour(); }
-      /* scroll tour + auto tour drive the camera along the tour path */
-      if(autoTour){
-        autoT+=dt/24;
-        if(autoT>=1){ autoT=1; stopAutoTour(); }
-        driveTour(autoT); updateTourUI(autoT);
-      } else if(tourActive&&!tourPaused&&!tourSkipped){
+      if(!sheetOpen&&(keys['w']||keys['a']||keys['s']||keys['d']||keys['arrowup']||keys['arrowdown']||keys['arrowleft']||keys['arrowright']||keys['q']||keys['e'])){ tourPaused=true; standUp(); stopAutoTour(); }
+      /* scroll tour ONLY: the camera follows the user's scroll, never itself */
+      if(tourActive&&!tourPaused&&!tourSkipped){
         var p=tourProgress();
         if(p<=0.01){ tourPaused=false; tourT=0; }
         else if(p>0&&p<1){ tourT+=(p-tourT)*Math.min(1,dt*6); driveTour(tourT); updateTourUI(p); }
@@ -1820,12 +2078,14 @@ try{
       /* shortest yaw lerp */
       var dy=targetYaw-yaw; while(dy>Math.PI)dy-=Math.PI*2; while(dy<-Math.PI)dy+=Math.PI*2;
       yaw+=dy*(1-Math.pow(0.001,dt));
-      camera.position.copy(camPos); camera.position.y=1.7+Math.sin(clock.elapsedTime*0.6)*0.02;
-      var look=new THREE.Vector3(camPos.x-Math.sin(yaw)*4, 1.7+Math.tan(pitch)*4, camPos.z-Math.cos(yaw)*4);
+      camera.position.copy(camPos); camera.position.y=eyeH+Math.sin(clock.elapsedTime*0.6)*0.02;
+      var look=new THREE.Vector3(camPos.x-Math.sin(yaw)*4, eyeH+Math.tan(pitch)*4, camPos.z-Math.cos(yaw)*4);
       camera.lookAt(look);
       /* waiters + customers: gentle bob and head turns */
       waiters.forEach(function(w){ w.position.y=w.userData.baseY+Math.sin(clock.elapsedTime*1.2+w.userData.phase)*0.015; if(w.userData.head) w.userData.head.rotation.y=Math.sin(clock.elapsedTime*0.5+w.userData.phase)*0.4; });
       customers.forEach(function(c){ if(c.userData.head) c.userData.head.rotation.y=Math.sin(clock.elapsedTime*0.4+c.userData.phase)*0.5; });
+      /* city illusion: the cars drive, the skyline refreshes a few times a second */
+      if(typeof drawCity==='function'){ cityTick++; if(cityTick%6===0){ cityCars.forEach(function(car){ car.x+=7*car.s; if(car.x>545) car.x=-45; }); drawCity(); } }
       /* gentle marker bob */
       TABLES.forEach(function(t,i){ if(t.marker) t.marker.position.y=1.55+Math.sin(clock.elapsedTime*1.6+i)*0.05; });
       renderer.render(scene,camera);
