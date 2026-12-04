@@ -106,6 +106,11 @@ button{cursor:pointer}
 .field textarea{resize:vertical;min-height:64px}
 .field .hintline{font-size:12.5px;color:var(--terracotta);font-style:italic;margin-top:4px}
 .err{color:#b0482e;font-size:13px;min-height:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:2px 0 12px;font-size:14px;line-height:1.45;cursor:pointer}
+.consent input{flex:none;width:20px;height:20px;min-height:20px;margin-top:2px;accent-color:var(--olive)}
+.privacy-note{font-size:13.5px}
+.privacy-note h3{font-size:15px;margin:14px 0 4px}
+.privacy-note p{margin:4px 0}
 .confirm{text-align:center;padding:8px 0}
 .confirm .tick{width:64px;height:64px;border-radius:50%;background:var(--olive);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px}
 .refcode{font-family:ui-monospace,Menlo,monospace;font-size:20px;font-weight:800;letter-spacing:.08em;background:var(--bg2);border:1px dashed var(--gold);border-radius:10px;padding:10px;margin:12px 0}
@@ -523,6 +528,13 @@ html,body{overflow-x:hidden}
     <p>GitHub: <a href="https://github.com/krishnajais466" target="_blank" rel="noopener">github.com/krishnajais466</a> · LinkedIn: <a href="https://www.linkedin.com/in/krishna-jaiswal-it/" target="_blank" rel="noopener">krishna-jaiswal-it</a> · Portfolio: <a href="https://portfolio-vasai.netlify.app/" target="_blank" rel="noopener">portfolio-vasai.netlify.app</a></p>
     <p>Email: <a href="mailto:krishnajaiswal.dev@gmail.com">krishnajaiswal.dev@gmail.com</a> · Phone: <a href="tel:+919326862270">+91 93268 62270</a></p>
     <p>Project repo: <strong>krishnajais466/3d-restaurant-booking</strong> (GitHub). Built with Three.js to show 3D navigation and a booking flow in one page.</p>
+    <p><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
+    <div class="privacy-note">
+      <h3 id="privacy">Privacy</h3>
+      <p>This is a demo only. There is no real restaurant behind this page. Your name and phone number are saved only in this browser, in local storage. No data leaves the browser, and nothing is sent to a restaurant or a server.</p>
+      <h3 id="terms">Terms</h3>
+      <p>Bookings made here are not real, and no payment is taken. Prices and times shown are demo values only. This demo is for users 18 or older, or with a parent's permission.</p>
+    </div>
   </footer>
 </div>
 
@@ -552,6 +564,8 @@ html,body{overflow-x:hidden}
           <div id="preorder-list" class="food-list"></div>
           <div class="hintline">Khaana pehle se order karo, table par ready milega. Demo hai, bhookh asli hai.</div></div>
         <div class="field"><label for="f-note">Note (optional)</label><textarea id="f-note" placeholder="Anything we should know? Window seat, cake, extra spicy..."></textarea><div class="hintline">Kuch khaas chahiye toh yahi likh do, hum dekh lenge.</div></div>
+        <p class="muted" style="font-size:13px;margin:0 0 8px">This demo is for users 18 or older, or with a parent's permission.</p>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" required> <span>I agree that my name and phone number are saved only in this browser for this demo.</span></label>
         <p class="err" id="form-err"></p>
         <div class="row">
           <button type="button" class="btn" id="cancel-booking">Cancel</button>
@@ -743,6 +757,7 @@ document.getElementById('open-booking').addEventListener('click',function(){
   document.getElementById('f-guests').value=Math.min(2,selected.seats);
   document.getElementById('f-guests').max=selected.seats;
   document.getElementById('form-err').textContent='';
+  document.getElementById('f-consent').checked=false;
   sheet.classList.add('open');
 });
 document.getElementById('cancel-booking').addEventListener('click',function(){ sheet.classList.remove('open'); });
@@ -762,6 +777,8 @@ document.getElementById('booking-form').addEventListener('submit',function(e){
   if(guests>selected.seats){ err.textContent='This table seats '+selected.seats+'. Please lower the guest count.'; return; }
   if(name.length<2){ err.textContent='Please enter your name.'; return; }
   if(phone.replace(/\D/g,'').length<10){ err.textContent='Please enter a valid phone number (at least 10 digits).'; return; }
+  var consent=document.getElementById('f-consent');
+  if(!consent||!consent.checked){ err.textContent='Please tick the box to agree that your name and phone number are saved only in this browser for this demo.'; return; }
   var dishes=[]; document.querySelectorAll('#preorder-list input[type="checkbox"]:checked').forEach(function(cb){ dishes.push(cb.value); });
   var ref='AD-'+Math.random().toString(36).slice(2,8).toUpperCase();
   lastBooking={ref:ref, tableId:selected.id, tableLabel:selected.label, zone:selected.zone, date:date, time:time, guests:guests, name:name, phone:phone, occasion:occasion, note:note, dishes:dishes};
