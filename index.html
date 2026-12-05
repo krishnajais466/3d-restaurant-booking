@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#1d1812">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Aashi ka Dhaba - a demo 3D restaurant booking experience for portfolio. Walk through, pick a table, and book it.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Aashi ka Dhaba: 3D Restaurant Booking Demo</title>
 <style>
 :root{
@@ -32,6 +33,7 @@ button{cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px calc(48px + env(safe-area-inset-bottom))}
 .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0 10px}
 .brand h1{font-size:28px;color:var(--deepgreen)}
+.brand a{color:inherit;text-decoration:none}
 .brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .demo-badge{display:inline-block;background:var(--walnut);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
 .demo-note{background:#fff3d6;border:1px solid #e3c87a;color:#5a4310;border-radius:10px;padding:10px 14px;font-size:14px;margin:8px 0 14px}
@@ -292,13 +294,27 @@ html,body{overflow-x:hidden}
 @media(max-width:860px) and (orientation:portrait){
   .viewer{height:52vh}
 }
+
+/* ===== COOKIE CONSENT BANNER (liquid glass, non-modal) ===== */
+#cookie-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(720px,calc(100% - 24px));z-index:110;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.14) 42%, rgba(255,255,255,.30) 100%);background-color:rgba(255,250,240,.60);backdrop-filter:blur(22px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(1.06);border:1px solid rgba(255,255,255,.68);box-shadow:0 12px 32px rgba(92,61,46,.20), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.28);font-size:14px;line-height:1.45}
+#cookie-banner p{margin:0}
+#cookie-banner a{color:var(--olive);font-weight:700}
+#cookie-banner .cookie-btns{display:flex;gap:8px;flex:none}
+#cookie-banner .btn{min-height:40px}
+@media (prefers-color-scheme: dark){
+  #cookie-banner{background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 42%, rgba(255,255,255,.13) 100%);background-color:rgba(46,38,27,.55);border-color:rgba(255,255,255,.30);box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.08)}
+}
+@media(max-width:600px){
+  #cookie-banner{flex-direction:column;align-items:stretch;gap:10px}
+  #cookie-banner .cookie-btns{justify-content:flex-end}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
   <header class="site-header" id="site-header">
     <div class="brand">
-      <h1>Aashi ka Dhaba</h1>
+      <h1><a href="#top">Aashi ka Dhaba</a></h1>
       <p data-i18n="tagline">3D restaurant booking: walk in, pick a table, book it.</p>
     </div>
     <div class="nav-wrap">
@@ -316,11 +332,11 @@ html,body{overflow-x:hidden}
   <div id="enter-overlay">
     <div class="enter-box">
       <h2>Aashi ka Dhaba</h2>
-      <p class="enter-sub" data-i18n="enter_sub">A 3D dhaba in your browser. One tap and you are inside — fullscreen, music on, full dhaba vibes.</p>
+      <p class="enter-sub" data-i18n="enter_sub">A 3D dhaba in your browser. One tap and you are inside. Fullscreen, music on, full dhaba vibes.</p>
       <button class="btn primary" id="enter-btn" data-i18n="enter_btn">Enter the Dhaba</button>
-      <p class="enter-tilt" id="enter-tilt" hidden>Phone ko tilt karo — landscape me best lagega!</p>
+      <p class="enter-tilt" id="enter-tilt" hidden>Phone ko tilt karo, landscape me best lagega!</p>
       <span class="plain-link" id="enter-skip" data-i18n="enter_skip">Just look around without fullscreen</span>
-      <p class="hinglish" style="margin-top:14px">Andar aao, khaana khud nahi aayega — table book karni padegi.</p>
+      <p class="hinglish" style="margin-top:14px">Andar aao, khaana khud nahi aayega. Table book karni padegi.</p>
     </div>
   </div>
 
@@ -398,13 +414,13 @@ html,body{overflow-x:hidden}
     </div>
     <div class="music-bar" id="music-bar">
       <span class="now-playing">♪ Now playing</span>
-      <span class="song-name" id="song-name">Music is waiting — tap Enter to start the entry song</span>
+      <span class="song-name" id="song-name">Music is waiting. Tap Enter to start the entry song</span>
       <button class="btn small" id="music-prev" aria-label="Previous song">⏮ Prev</button>
       <button class="btn small" id="music-play" aria-label="Play or pause">▶ Play</button>
       <button class="btn small" id="music-next" aria-label="Next song">Next ⏭</button>
       <button class="btn small" id="music-mute" aria-label="Mute or unmute">Sound: On</button>
     </div>
-    <p class="hint fs-hide">Drag to look around. Tap the floor to walk there. Tap a table to see its price — haan, daam pehle, khaana baad me. Tap a chair to sit in it and see the view from that seat; drag or tap the floor to stand up again. On a laptop use <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> or arrow keys. Press <span class="kbd">F</span> for fullscreen, because size matters.</p>
+    <p class="hint fs-hide">Drag to look around. Tap the floor to walk there. Tap a table to see its price. Haan, daam pehle, khaana baad me. Tap a chair to sit in it and see the view from that seat; drag or tap the floor to stand up again. On a laptop use <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> or arrow keys. Press <span class="kbd">F</span> for fullscreen, because size matters.</p>
   </div>
   </div>
 
@@ -443,7 +459,7 @@ html,body{overflow-x:hidden}
     <!-- TABLE INFO -->
     <section class="card table-info" id="info-card" aria-live="polite">
       <h2 id="info-title"><span id="info-title-text">No table selected yet</span> <span class="badge" id="info-badge" hidden></span></h2>
-      <p class="muted" id="info-empty">Click a table in the 3D scene, tap a dot on the floor plan, or pick from the list below. Zone, seats, price — sab kuch yahin dikhega. Free me ghoomna allowed hai, booking ke paise nahi lagte (demo hai, chill).</p>
+      <p class="muted" id="info-empty">Click a table in the 3D scene, tap a dot on the floor plan, or pick from the list below. Zone, seats, price, sab kuch yahin dikhega. Free me ghoomna allowed hai, booking ke paise nahi lagte (demo hai, chill).</p>
       <div id="info-body" hidden>
         <dl>
           <dt>Zone</dt><dd id="info-zone"></dd>
@@ -481,7 +497,7 @@ html,body{overflow-x:hidden}
   <!-- DHABA MENU -->
   <section class="card block" id="menu-card">
     <h2 data-i18n="menu_title">Dhaba menu</h2>
-    <p class="muted" style="margin-top:4px">Demo prices only — yeh daam asli nahi hain, bas dikhane ke liye hain. The same dishes sit on the tables in 3D above.</p>
+    <p class="muted" style="margin-top:4px">Demo prices only. Yeh daam asli nahi hain, bas dikhane ke liye hain. The same dishes sit on the tables in 3D above.</p>
     <div id="special-card" style="margin-top:12px"></div>
     <div class="menu-grid" id="menu-grid"></div>
   </section>
@@ -498,13 +514,13 @@ html,body{overflow-x:hidden}
     <h2 data-i18n="about_title">About this demo</h2>
     <p>This page is a first preview of a 3D table booking idea: walk through a restaurant in the browser, look at real tables in 3D, check seats and availability, then book with a date, time and guest count and get a confirmation reference code. It was built with Three.js, with the restaurant modelled in code (walnut wood, lime plaster walls, a patterned floor with Indian motifs, cane chairs with colourful cushions, brass pendant lamps, marigold garlands and jali screens) so the page stays light and loads fast.</p>
     <p>The layout follows four simple zones: an entrance with a host desk, a dining hall with four tables, a small bar with two high tables, and a terrace with two tables under a pergola. The dining hall and bar have a finished roof with a warm wood ceiling and walnut beams, while the terrace stays open to the sky.</p>
-    <p class="muted" id="about-rating">No visitor ratings yet — be the first to judge us, we can take it.</p>
+    <p class="muted" id="about-rating">No visitor ratings yet. Be the first to judge us, we can take it.</p>
   </section>
 
   <!-- FEEDBACK -->
   <section class="card block" id="feedback-card">
     <h2 data-i18n="feedback_title">How was the visit?</h2>
-    <p class="muted" style="margin-top:4px">Demo only — your rating stays in this browser. Phir bhi, dil se dena.</p>
+    <p class="muted" style="margin-top:4px">Demo only. Your rating stays in this browser. Phir bhi, dil se dena.</p>
     <div class="stars-row" id="stars-row">
       <button data-star="1" aria-label="1 star">★</button>
       <button data-star="2" aria-label="2 stars">★</button>
@@ -524,11 +540,12 @@ html,body{overflow-x:hidden}
   </div>
 
   <footer>
-    <p><strong>Built by Krishna Jaiswal</strong> — a demo / portfolio project. Not a real restaurant. No real bookings, prices or reviews are shown on this page.</p>
-    <p>GitHub: <a href="https://github.com/krishnajais466" target="_blank" rel="noopener">github.com/krishnajais466</a> · LinkedIn: <a href="https://www.linkedin.com/in/krishna-jaiswal-it/" target="_blank" rel="noopener">krishna-jaiswal-it</a> · Portfolio: <a href="https://portfolio-vasai.netlify.app/" target="_blank" rel="noopener">portfolio-vasai.netlify.app</a></p>
-    <p>Email: <a href="mailto:krishnajaiswal.dev@gmail.com">krishnajaiswal.dev@gmail.com</a> · Phone: <a href="tel:+919326862270">+91 93268 62270</a></p>
+    <p><strong>Built by Krishna Jaiswal</strong>, a demo / portfolio project. Not a real restaurant. No real bookings, prices or reviews are shown on this page.</p>
+    <p>GitHub: <a href="https://github.com/krishnajais466" target="_blank" rel="noopener">github.com/krishnajais466</a> · LinkedIn: <a href="https://www.linkedin.com/in/krishna-jaiswal-it/" target="_blank" rel="noopener">krishna-jaiswal-it</a> · Portfolio: <a href="https://portfolio-vasai.vercel.app/" target="_blank" rel="noopener">portfolio-vasai.vercel.app</a></p>
+    <p>Email: <a href="mailto:krishnajaiswal.dev@gmail.com">krishnajaiswal.dev@gmail.com</a> · Phone: <a href="tel:9326222019">9326222019</a></p>
     <p>Project repo: <strong>krishnajais466/3d-restaurant-booking</strong> (GitHub). Built with Three.js to show 3D navigation and a booking flow in one page.</p>
-    <p><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
+    <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <p>© 2026 Aashi ka Dhaba. A demo restaurant site, built for a portfolio.</p>
     <div class="privacy-note">
       <h3 id="privacy">Privacy</h3>
       <p>This is a demo only. There is no real restaurant behind this page. Your name and phone number are saved only in this browser, in local storage. No data leaves the browser, and nothing is sent to a restaurant or a server.</p>
@@ -560,7 +577,7 @@ html,body{overflow-x:hidden}
             <option value="">Choose an occasion (optional)</option>
             <option>Birthday</option><option>Family dinner</option><option>Chai with friends</option><option>Just hungry</option>
           </select></div>
-        <div class="field"><label>Pre-order food (optional — it appears on your table in 3D)</label>
+        <div class="field"><label>Pre-order food (optional, it appears on your table in 3D)</label>
           <div id="preorder-list" class="food-list"></div>
           <div class="hintline">Khaana pehle se order karo, table par ready milega. Demo hai, bhookh asli hai.</div></div>
         <div class="field"><label for="f-note">Note (optional)</label><textarea id="f-note" placeholder="Anything we should know? Window seat, cake, extra spicy..."></textarea><div class="hintline">Kuch khaas chahiye toh yahi likh do, hum dekh lenge.</div></div>
@@ -655,7 +672,7 @@ var SONGS=[
 var ZONE_SONGS={entrance:2, dining:1, bar:5, terrace:3};
 
 /* Restore booked state from own bookings */
-function loadBookings(){ try{ return JSON.parse((localStorage.getItem('aashi-ka-dhaba-bookings')||localStorage.getItem('olive-terrace-bookings'))||'[]'); }catch(e){ return []; } }
+function loadBookings(){ try{ var raw=localStorage.getItem('aashi-ka-dhaba-bookings'); if(!raw){ raw=localStorage.getItem('olive-terrace-bookings'); if(raw){ try{ localStorage.setItem('aashi-ka-dhaba-bookings', raw); localStorage.removeItem('olive-terrace-bookings'); }catch(e){} } } return JSON.parse(raw||'[]'); }catch(e){ return []; } }
 function saveBookings(b){ try{ localStorage.setItem('aashi-ka-dhaba-bookings', JSON.stringify(b)); }catch(e){} }
 var bookings=loadBookings();
 bookings.forEach(function(b){ var t=TABLES.find(function(x){return x.id===b.tableId;}); if(t) t.booked=true; });
@@ -953,7 +970,7 @@ function startMusic(){
   if(!ytPlayer){
     /* API still loading: onReady will start the entry song. */
     var n=document.getElementById('song-name');
-    if(n) n.textContent='Entry song is loading — it will start in a moment…';
+    if(n) n.textContent='Entry song is loading. It will start in a moment…';
     updateMusicBtns(); return;
   }
   playSong(musicIdx); updateMusicBtns();
@@ -1178,8 +1195,8 @@ document.getElementById('share-whatsapp').addEventListener('click',function(){
 
 /* ---------- HINDI / ENGLISH TOGGLE ---------- */
 var I18N={
-  en:{tagline:'3D restaurant booking: walk in, pick a table, book it.',nav_view:'View',nav_plan:'Floor plan',nav_tables:'Tables',nav_menu:'Menu',nav_bookings:'My bookings',nav_about:'About',enter_sub:'A 3D dhaba in your browser. One tap and you are inside \u2014 fullscreen, music on, full dhaba vibes.',enter_btn:'Enter the Dhaba',enter_skip:'Just look around without fullscreen',food_on_table:'Food on this table',tables_title:'All tables',pick_date:'Pick a date first:',menu_title:'Dhaba menu',about_title:'About this demo',feedback_title:'How was the visit?',hours:'Open daily 11am \u2013 11pm'},
-  hi:{tagline:'3D restaurant booking: andar aao, table chuno, book karo.',nav_view:'View',nav_plan:'Floor plan',nav_tables:'Tables',nav_menu:'Menu',nav_bookings:'Meri bookings',nav_about:'About',enter_sub:'Browser me ek 3D dhaba. Ek tap aur aap andar \u2014 fullscreen, music on, poora dhaba vibe.',enter_btn:'Dhaba me Enter karo',enter_skip:'Bina fullscreen ke hi ghoom lo',food_on_table:'Is table par khaana',tables_title:'Saari tables',pick_date:'Pehle date chuno:',menu_title:'Dhaba menu',about_title:'Is demo ke baare me',feedback_title:'Visit kaisi lagi?',hours:'Roz khula 11am \u2013 11pm'}
+  en:{tagline:'3D restaurant booking: walk in, pick a table, book it.',nav_view:'View',nav_plan:'Floor plan',nav_tables:'Tables',nav_menu:'Menu',nav_bookings:'My bookings',nav_about:'About',enter_sub:'A 3D dhaba in your browser. One tap and you are inside. Fullscreen, music on, full dhaba vibes.',enter_btn:'Enter the Dhaba',enter_skip:'Just look around without fullscreen',food_on_table:'Food on this table',tables_title:'All tables',pick_date:'Pick a date first:',menu_title:'Dhaba menu',about_title:'About this demo',feedback_title:'How was the visit?',hours:'Open daily 11am \u2013 11pm'},
+  hi:{tagline:'3D restaurant booking: andar aao, table chuno, book karo.',nav_view:'View',nav_plan:'Floor plan',nav_tables:'Tables',nav_menu:'Menu',nav_bookings:'Meri bookings',nav_about:'About',enter_sub:'Browser me ek 3D dhaba. Ek tap aur aap andar. Fullscreen, music on, poora dhaba vibe.',enter_btn:'Dhaba me Enter karo',enter_skip:'Bina fullscreen ke hi ghoom lo',food_on_table:'Is table par khaana',tables_title:'Saari tables',pick_date:'Pehle date chuno:',menu_title:'Dhaba menu',about_title:'Is demo ke baare me',feedback_title:'Visit kaisi lagi?',hours:'Roz khula 11am \u2013 11pm'}
 };
 var lang='en';
 try{ lang=localStorage.getItem('aashi-ka-dhaba-lang')||'en'; }catch(e){}
@@ -1562,11 +1579,11 @@ try{
   /* Left wall, dining hall */
   posterPlane(quickPoster('#1e4d3a','#fff','#e8b84b',['GARAM CHAI'],['Kulhad wali, adrak wali,','thandi hawa mein garam.']),1.3,1.65,-7.4,2.1,-2.5,Math.PI/2);
   /* Divider, bar side */
-  posterPlane(quickPoster('#5c3d2e','#fff','#e8b84b',['CHAI BAR'],['Masala chai, lassi,','nimbu paani — sab milega.']),1.3,1.65,6.08,2.1,0.5,Math.PI/2);
+  posterPlane(quickPoster('#5c3d2e','#fff','#e8b84b',['CHAI BAR'],['Masala chai, lassi,','nimbu paani, sab milega.']),1.3,1.65,6.08,2.1,0.5,Math.PI/2);
   /* Divider, terrace side */
   posterPlane(quickPoster('#3a2c1e','#f7f2e6','#e8960c',['TERRACE','SUNSET'],['Shaam ko yahan baitho,','suraj ko bye bolo.']),1.3,1.65,6.08,2.2,4.8,Math.PI/2);
   /* Back wall, bar side */
-  posterPlane(quickPoster('#7a2e16','#fff','#e8b84b',['BAR MENU'],['Chai ₹49 · Lassi ₹79','Jamun ₹99 — pet bhar ke.']),1.3,1.65,11.0,2.1,-6.0,0);
+  posterPlane(quickPoster('#7a2e16','#fff','#e8b84b',['BAR MENU'],['Chai ₹49 · Lassi ₹79','Jamun ₹99, pet bhar ke.']),1.3,1.65,11.0,2.1,-6.0,0);
   /* Front wall, facing the dining hall */
   posterPlane(quickPoster('#f7f2e6','#b65c38','#1e4d3a',['SELFIE','POINT'],['Photo lo, tag karo,','thali free nahi milegi.']),1.3,1.65,0.5,2.1,6.85,Math.PI);
   /* RECEPTION sign on the host desk + bell + plant */
@@ -1989,7 +2006,7 @@ try{
     seated=true; eyeH=0.95; tourPaused=true;
     camTarget.set(THREE.MathUtils.clamp(wx,-6.8,11), 0.95, THREE.MathUtils.clamp(wz,-5,6.6));
     targetYaw=ch?ch.rotation.y:0; /* chair rotation already faces the table */
-    document.getElementById('hud-zone').textContent='Sitting at '+t.label+' — drag or tap the floor to stand up';
+    document.getElementById('hud-zone').textContent='Sitting at '+t.label+'. Drag or tap the floor to stand up';
     document.getElementById('hud-table').textContent=t.label+' · '+t.zone+' · Min. spend ₹'+t.spend.toLocaleString('en-IN');
   }
   function standUp(){ if(!seated) return; seated=false; eyeH=1.7; camTarget.y=1.7; }
@@ -2152,6 +2169,33 @@ try{
     }
   }catch(e){}
 })();
+})();
+</script>
+
+<div id="cookie-banner" hidden role="region" aria-label="Cookie consent">
+  <p>We save your bookings only in this browser, so you can see them later. We set no advertising or tracking cookies. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn" id="cookie-decline" type="button">Decline</button>
+    <button class="btn primary" id="cookie-accept" type="button">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  var banner=document.getElementById('cookie-banner');
+  if(!banner) return;
+  function save(choice){
+    try{ localStorage.setItem('cookieConsent', choice); }catch(e){}
+    banner.hidden=true;
+  }
+  try{
+    var saved=localStorage.getItem('cookieConsent');
+    if(saved==='accepted'||saved==='declined'){ banner.hidden=true; return; }
+  }catch(e){}
+  banner.hidden=false;
+  var accept=document.getElementById('cookie-accept');
+  var decline=document.getElementById('cookie-decline');
+  if(accept) accept.addEventListener('click',function(){ save('accepted'); });
+  if(decline) decline.addEventListener('click',function(){ save('declined'); });
 })();
 </script>
 </body>
